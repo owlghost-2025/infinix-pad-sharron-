@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinix HOT 60 Pro - GSAP & Swiper Showcase</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .animation-section {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    }
+
+    .swiper {
+      width: 100%;
+      height: 100%;
+    }
+
+    .swiper-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10%;
+    }
+
+    .slide-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      max-width: 1200px;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .text-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .animate-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      background: linear-gradient(45deg, #fff, #888);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+    }
+
+    .animate-desc {
+      font-size: 1.2rem;
+      color: #aaa;
+      line-height: 1.6;
+      max-width: 450px;
+      opacity: 0;
+    }
+
+    .image-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .image-wrapper {
+      width: 100%;
+      max-width: 450px;
+      opacity: 0;
+    }
+
+    .animate-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 25px 50px rgba(0,0,0,0.8));
+    }
+
+    .swiper-pagination-bullet {
+      background: #fff !important;
+      opacity: 0.3;
+    }
+    .swiper-pagination-bullet-active {
+      opacity: 1;
+      width: 30px !important;
+      border-radius: 5px !important;
+      transition: all 0.3s ease;
+    }
+    .swiper-button-next, .swiper-button-prev {
+      color: #fff !important;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="animation-section">
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        
+        <div class="swiper-slide">
+          <div class="slide-container">
+            <div class="text-content">
+              <h2 class="animate-title">Next-Gen<br>Performance</h2>
+              <p class="animate-desc">Ditenagai oleh arsitektur chipset terbaru untuk performa puncaknya yang tanpa batas. Gaming berat hingga multitasking terasa sangat instan.</p>
+            </div>
+            <div class="image-content">
+              <div class="image-wrapper animate-img-wrap">
+                <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=600&auto=format&fit=crop" class="animate-img" alt="Infinix Performance">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="slide-container">
+            <div class="text-content">
+              <h2 class="animate-title">120Hz Hyper<br>Display</h2>
+              <p class="animate-desc">Visual super mulus dengan bezel ultra tipis. Pengalaman sinematik digenggaman tangan Anda dengan akurasi warna tingkat tinggi.</p>
+            </div>
+            <div class="image-content">
+              <div class="image-wrapper animate-img-wrap">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop" class="animate-img" alt="Infinix Display">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="slide-container">
+            <div class="text-content">
+              <h2 class="animate-title">60W Ultra<br>Fast Charge</h2>
+              <p class="animate-desc">Mengisi daya tanpa perlu menunggu lama. Teknologi pendingin pintar menjaga perangkat tetap aman meski sedang diisi daya dengan kecepatan penuh.</p>
+            </div>
+            <div class="image-content">
+              <div class="image-wrapper animate-img-wrap">
+                <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&auto=format&fit=crop" class="animate-img" alt="Infinix Battery">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+
+    function resetSlideElements() {
+      gsap.set(".animate-title", { opacity: 0, y: 100, skewY: 7 });
+      gsap.set(".animate-desc", { opacity: 0, y: 30 });
+      gsap.set(".animate-img-wrap", { opacity: 0, scale: 0.8, rotate: -5 });
+    }
+
+    function runSlideAnimation(activeSlide) {
+      const title = activeSlide.querySelector(".animate-title");
+      const desc = activeSlide.querySelector(".animate-desc");
+      const imgWrap = activeSlide.querySelector(".animate-img-wrap");
+
+      const tl = gsap.timeline({
+        defaults: { ease: "power4.out", duration: 0.8 }
+      });
+
+      tl.to(title, { opacity: 1, y: 0, skewY: 0, duration: 1 })
+        .to(desc, { opacity: 1, y: 0 }, "-=0.7") 
+        .to(imgWrap, { opacity: 1, scale: 1, rotate: 0, ease: "back.out(1.2)", duration: 1.2 }, "-=0.8");
+    }
+
+    const swiper = new Swiper('.mySwiper', {
+      loop: true,
+      speed: 1000, 
+      allowTouchMove: true, 
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      
+      on: {
+        init: function () {
+          resetSlideElements();
+          const initialActiveSlide = this.slides[this.activeIndex];
+          runSlideAnimation(initialActiveSlide);
+        },
+        slideChangeTransitionStart: function () {
+          resetSlideElements();
+        },
+        slideChangeTransitionEnd: function () {
+          const currentActiveSlide = this.slides[this.activeIndex];
+          runSlideAnimation(currentActiveSlide);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
